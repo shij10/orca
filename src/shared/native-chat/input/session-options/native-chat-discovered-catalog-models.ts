@@ -1,4 +1,5 @@
 import { createClaudeCatalogOptions } from '../../../agent-session/options/catalog-providers/agent-session-option-catalog-claude-codex'
+import { zcodeListedEffort } from '../../../agent-session/options/catalog-providers/agent-session-option-catalog-zcode'
 import {
   getAgentSessionOptionCatalog,
   mergeCatalogModels,
@@ -48,7 +49,9 @@ export function catalogModelsFromModelDiscovery(
             effortLevelIds: model.thinkingLevels?.map(({ id }) => id) ?? [],
             supportsFastMode: model.supportsFastMode
           })
-        : []
+        : agent === 'zcode'
+          ? zcodeListedEffort(model)
+          : []
   }))
 }
 
