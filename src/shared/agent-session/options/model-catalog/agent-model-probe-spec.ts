@@ -4,6 +4,7 @@ import {
 } from '../../../source-control/ai/generation/commit-message-agent-spec'
 import { GROK_MODEL_LIST_ARGS, parseGrokModelList } from './grok-model-list-probe'
 import { OMP_MODEL_LIST_ARGS, parseOmpModelList } from './omp-model-list-probe'
+import { ZCODE_MODEL_LIST_ARGS, parseZcodeModelList } from './zcode-model-list-probe'
 import type { TuiAgent } from '../../../agent-launch/catalog/tui-agent'
 
 /** Exclude generation inputs so discovery-only agents stay outside the commit-message registry. */
@@ -39,6 +40,20 @@ const MODEL_DISCOVERY_ONLY_SPECS: Partial<Record<TuiAgent, AgentModelProbeSpec>>
       parse: parseOmpModelList
     },
     // No OMP model is universal; use discovered first row when a default is required.
+    models: [],
+    defaultModelId: ''
+  },
+  zcode: {
+    id: 'zcode',
+    label: 'ZCode',
+    binary: 'zcode',
+    modelSource: 'dynamic',
+    modelDiscovery: {
+      binary: 'zcode',
+      args: ZCODE_MODEL_LIST_ARGS,
+      parse: parseZcodeModelList
+    },
+    // ZCode lists what the signed-in account may run; the listing marks the configured default.
     models: [],
     defaultModelId: ''
   }
